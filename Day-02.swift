@@ -45,7 +45,7 @@ print(isLoggedIn)
 
 // Array Learning
 var fruits: [String] = ["Apple", "Banana", "Cherry"]
-print("Output: \(fruits).  fb")
+print("Output: \(fruits). huhbubgy fb")
 
 
 // Dictionary Learning
