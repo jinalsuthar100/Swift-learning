@@ -45,3 +45,105 @@ current book is: Science: 3
     print("Hi")
     print(floorNumber)
  }
+/*
+
+4️⃣ String ke Useful Methods (.isEmpty, .uppercased(), .lowercased())
+
+Apps mein text (String) ko check aur clean karne ke liye yeh methods har roz use hote hain.
+
+💡 2 Real-Life Examples:
+Login Form Check (.isEmpty): User ne bina naam likhe "Submit" daba diya toh check karna ki box khaali toh nahi hai.
+Coupon Code Match Karna (.uppercased()): User "save50" likhe ya "SAVE50", dono ko capital letters mein badal kar match karna.
+Swift Code (Function with Return Type ->):
+swift
+func isUsernameValid(usernameInput: String) -> Bool {
+    if usernameInput.isEmpty {
+        return false
+    }
+    return true
+}
+let canLogin = isUsernameValid(usernameInput: "")
+print("Kya login ho sakta hai? \(canLogin)")   // false
+let enteredCoupon = "save50"
+let formattedCoupon = enteredCoupon.uppercased()
+print("Formatted Coupon: \(formattedCoupon)")    // SAVE50
+*/
+
+
+func isUsernameValid(usernameInput: String) -> Bool {
+
+    if usernameInput.isEmpty {
+        return false
+    }
+    return true
+}
+let canLogin = isUsernameValid(usernameInput: "")
+    print("kya login ho skta hai? \(canLogin)")
+let enteredCoupon = "save50"
+let formattedCoupon = enteredCoupon.uppercased()
+    print("Formatted Coupon: \(formattedCoupon)") 
+
+    //Struct ke Andar Computed Property & mutating fun
+
+    struct BankAccount {
+        let accountHolderName: String
+        var accountBalance: Double 
+        var isZeroBalance: Bool {
+             return accountBalance == 0
+        }
+         mutating func  depositeMoney(amount: Double) ->Double {
+        accountBalance += amount 
+        return accountBalance
+    }  
+
+  }
+    var jinalAccount = BankAccount(accountHolderName: "jinal" , accountBalance: 1000)
+        let updatedBalance = jinalAccount.depositeMoney(amount: 500)
+        print("\(updatedBalance), \(jinalAccount.isZeroBalance)")
+
+        // Class & struct
+
+     class StudentProfile {
+        var name: String
+        var rollNumber: Int 
+
+       init(stName: String , strollNumber: Int) {
+            name = stName
+            rollNumber = strollNumber
+         }
+
+        func getStudent() -> (name:String , rollNumber:Int){
+            return(name , rollNumber)
+        }   
+
+     }   
+       let stName: String = "neha"
+       let strollNumber = 50
+     
+     let studentsDetails = StudentProfile(stName:stName, strollNumber:strollNumber)
+
+       print(studentsDetails.getStudent())
+// Create a Car class and define three properties i.e. carColour, engineCC, carBrand
+// and print all properties
+
+ class CarDetails {
+    var carColour:String
+    var engineCC:String
+    var carBrand:String
+
+    init(carColour:String , engineCC:String , carBrand:String){
+            self.carColour = carColour
+            self.engineCC = engineCC
+             self.carBrand = carBrand
+    }
+    func getcarDetails() -> (carColour:String , engineCC:String , carBrand:String) {
+        return(carColour , engineCC , carBrand)
+    }  
+
+}
+     let carColour:String = "red"
+     let engineCC:String = "1000cc"
+     let carBrand:String = "maruti"
+    let mycardetails = CarDetails (carColour:carColour , engineCC:engineCC , carBrand:carBrand)
+     print(mycardetails.getcarDetails())
+
