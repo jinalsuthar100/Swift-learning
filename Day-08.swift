@@ -19,11 +19,12 @@ print(fruits.contains("grapes"))
 fruits.remove(at: 0)
 print(fruits)
 
-// Optional(?)
+// Optional(?) & Optional Throw 
  let middleName: String? = nil
  let displayMiddleName = middleName ?? "Not provided"
     print("Middle Name: \(displayMiddleName)")
 
+// If let ka Example
 let appliedCoupenCode: String? = "DIWALI20"
  if let valiCoupen = appliedCoupenCode {
     print("Badhai ho! Coupen '\(valiCoupen)'lag gaya hai")
