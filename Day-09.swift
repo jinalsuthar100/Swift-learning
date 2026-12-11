@@ -54,3 +54,25 @@ let entryStatus = checkMetroEntry(ticketNumber: "MT-405")
  }
 let entryStatus2 = checkMetroEntry2(ticketNumber: "MT-405")
     print(entryStatus2)
+
+    struck coffeOrder {
+        let coffeName: String
+        let numberOfcoffe: Int
+        let coffePrice: Int
+        func getCoffeAmount() -> Int {
+            return numberOfcoffe + coffePrice + coffeName
+        }
+    }
+    let morningOrder = coffeOrder(numberOfcoffe: 05, coffePrice:200, coffeName:"coldcoffe")
+     print("\(morningOrder.coffeName) Total\(morningOrder.getCoffeAmount)")
+     struct coffeOrder {
+    let coffeName: String
+    let numberOfcoffe: Int
+    let coffePrice: Int
+    func getCoffeAmount() -> Int {
+        return numberOfcoffe * coffePrice
+    }
+}
+
+let morningOrder = coffeOrder(coffeName: "Cold Coffee", numberOfcoffe: 5, coffePrice: 200)
+print("\(morningOrder.coffeName) Total: \(morningOrder.getCoffeAmount())")

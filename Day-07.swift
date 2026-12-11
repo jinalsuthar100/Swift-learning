@@ -1,3 +1,6 @@
+
+//While loop
+
 var currentBatteryPercentage = 40
 
 while currentBatteryPercentage < 100 {
@@ -51,3 +54,19 @@ func isEligibleForVote(userage: Int) -> Bool{
 }
 let canJinalVote = isEligibleForVote(userage:15)
     print("kya vote de skte hai? \(canJinalVote)")
+
+
+func calculateTotalMarks(EnglishMarks: Int , HindiMarks: Int) -> Int {
+    let totalMarks = EnglishMarks + HindiMarks
+    return totalMarks
+}
+let finalMarks = calculateTotalMarks(EnglishMarks: 100, HindiMarks:50)
+ print("TotalMarks: \(finalMarks)")
+
+
+ func foodBill(milkPrice: Int, oilPrice: Int) -> Int {
+    let totalBill = milkPrice + oilPrice
+    return totalBill
+ }
+ let finalAmount = foodBill(milkPrice: 50, oilPrice:200)
+    print("totalBill: \(finalAmount)")

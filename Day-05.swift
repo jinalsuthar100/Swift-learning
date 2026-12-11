@@ -8,7 +8,14 @@ if hasTicket && hasId {
 } else {
     print("Entry nhi milegi")
 }
+let hasStudentCard = true
+let hasStudentId = true
+if hasStudentCard && hasStudentId {
+        print("Student come in Exam hall")
+} else {
+    print("Student not come in examhall")
 
+}
 let hasGasMainknob = true
 let hasGasStoveknob = false
 if hasGasMainknob && hasGasStoveknob {
@@ -28,6 +35,13 @@ if isSunday || isHoliday {
     print("kaam pe jao")
 }
 
+let isTapOpen = true
+let isTapClose = false
+if isTapOpen || isTapClose {
+    print("water supply")
+} else{
+    print("water not supply")
+}
 
 let hasUmbrella = false
 let hasRaincoat = true
@@ -49,6 +63,13 @@ if !isRedlight {
     print("nahi ja skte")
 } 
 
+let isCarEmpty = false
+if !isCarEmpty {
+    print("you can wash")
+} else {
+    print("car start")
+}
+// Switch learning
 let day = "Monday"
 switch day {
 case "Monday":
