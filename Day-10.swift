@@ -11,6 +11,17 @@ if registeredEmails.contains("jinal@gmail.com") {
     print("jinal@gmail.com")
 }
 
+
+var visitedCities:Set<String> = ["Mumbai" , "Puna" , "Gujrat"]
+visitedCities.insert("Mahableshvar")
+visitedCities.insert("Shirdi")
+
+print("visitedCities: \(visitedCities.count)")
+print(visitedCities)
+
+for cityName in visitedCities {
+    print("--------------->>",cityName)
+}
 let bookshelf = ["English" , "Math" , "Hindi" , "Science"]
 
 var booksCount = 0 
@@ -62,6 +73,8 @@ func isUsernameValid(usernameInput: String) -> Bool {
     }
     return true
 }
+
+
 let canLogin = isUsernameValid(usernameInput: "")
 print("Kya login ho sakta hai? \(canLogin)")   // false
 let enteredCoupon = "save50"
@@ -77,11 +90,25 @@ func isUsernameValid(usernameInput: String) -> Bool {
     }
     return true
 }
+
+
 let canLogin = isUsernameValid(usernameInput: "")
     print("kya login ho skta hai? \(canLogin)")
 let enteredCoupon = "save50"
 let formattedCoupon = enteredCoupon.uppercased()
     print("Formatted Coupon: \(formattedCoupon)") 
+
+
+    func isEmailIdValid(emailIdInput: String) -> Bool {
+
+ if emailIdInput.isEmpty {
+    return true 
+ }
+    return false
+ }
+  
+  let canSignin = isEmailIdValid(emailIdInput:"")
+    print("kya signin ho skta h? \(canSignin)")
 
     //Struct ke Andar Computed Property & mutating fun
 
