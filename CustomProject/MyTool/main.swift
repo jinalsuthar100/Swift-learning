@@ -1,6 +1,46 @@
 import Foundation
 
 
+
+var stepCount = 0 {
+    didSet {
+        if stepCount >= 5000 {
+            print("Goal achieved! Steps: \(stepCount)")
+        } else {
+            print(stepCount)
+        }
+    }
+}
+
+stepCount = 1
+stepCount = 2
+
+stepCount = 3
+stepCount = 5200   // Goal achieved! print hoga
+print("finished")
+print("finished")
+
+
+
+
+let roomNames = ["Kitchen", "Bedroom", "Living Room", "Balcony"]
+
+for roomName in roomNames {
+    print("Checking \(roomName)...")
+   
+    if roomName == "Kitchen" {
+        print("Found the keys!")
+        continue
+    }
+
+    if roomName == "Kitchen" {
+       print("4 lights")
+    }
+
+}
+
+
+
 print("learningswift")
 print("1")
 
