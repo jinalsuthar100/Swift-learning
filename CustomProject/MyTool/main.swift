@@ -1,6 +1,23 @@
 import Foundation
 
 
+func calculateCartTotal(itemPrices: [Int]) -> Int {
+    return itemPrices.reduce(0) { currentTotal, price in
+        print("current Total", currentTotal)
+        print("price", price)
+        print(" currentTotal + price ",  currentTotal + price)
+
+        
+    return currentTotal + price
+        
+    }
+}
+let groceryPrices = [500, 2000, 500]
+    print("Total Bill: \(calculateCartTotal(itemPrices: groceryPrices))")
+
+print("sum-->", groceryPrices)
+
+
 
 var stepCount = 0 {
     didSet {
