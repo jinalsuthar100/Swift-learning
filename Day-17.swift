@@ -65,8 +65,9 @@ case .failed(let errorMessage):
  
  
  
- // Array first(where:) aur contains(where:)
-
+ // Array first(where:) :return matching value
+ //  contains(where:): return if match return bool value
+//
 func findFirstExpensiveItem(prices: [Int]) -> Int? {
     return prices.first { price in
         return price > 500 
@@ -97,3 +98,4 @@ let cartPrices = [120, 450, 750, 900]
 
  let homelocker = DigitalLocker()
  print("Unlocked? \(homelocker.verifyPin(enteredPin: 1234))")
+ // print("test---",homelocker.secretPin)  error: 'secretPin' is inaccessible due to 'private' protection level
