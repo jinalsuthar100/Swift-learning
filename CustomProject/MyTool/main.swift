@@ -1,6 +1,42 @@
 import Foundation
 
 
+func cleanKitchen(hasSoap: Bool) -> String {
+    print("Entered kitchen.")
+    defer {
+        print("Switched off the kitchen light.")   // End me chalega
+    }
+
+    print("A")
+    if !hasSoap {
+        print("B")
+        return "No soap found, coming back!"
+    }
+    return "Kitchen is sparkling clean!"
+}
+let valueOfFunctionReturn = cleanKitchen(hasSoap: false)
+print(valueOfFunctionReturn)
+print("End")
+
+
+struct CouponCode {
+    let codeText: String
+
+    init?(enteredCode: String) {
+        if enteredCode.count < 4 {
+            return nil
+        }
+        self.codeText = enteredCode
+    }
+}
+
+if let validCoupon = CouponCode(enteredCode: "SAVE50") {
+    print("Coupon applied: \(validCoupon.codeText)")
+} else {
+    print("Invalid coupon code!")
+}
+
+
 func calculateCartTotal(itemPrices: [Int]) -> Int {
     return itemPrices.reduce(0) { currentTotal, price in
         print("current Total", currentTotal)

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jinal's Swift Test — Part 3 (30 Questions)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --code-bg: #f1f5f9;
+      --primary: #2563eb;
+      --primary-text: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --code-bg: #0f172a;
+        --primary: #3b82f6;
+        --primary-text: #ffffff;
+        --success: #22c55e;
+        --success-bg: rgba(34, 197, 94, 0.14);
+        --error: #ef4444;
+        --error-bg: rgba(239, 68, 68, 0.14);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 80px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .topic-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-correct { background: var(--success-bg); color: var(--success); }
+    .status-wrong { background: var(--error-bg); color: var(--error); }
+
+    .question-text {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    pre {
+      margin: 0 0 12px 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-label:hover { border-color: var(--primary); }
+    .option-label input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
+    .option-key { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+    .option-correct { border-color: var(--success) !important; background: var(--success-bg) !important; }
+    .option-wrong { border-color: var(--error) !important; background: var(--error-bg) !important; }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .exp-correct { border: 1px solid var(--success); background: var(--success-bg); }
+    .exp-wrong { border: 1px solid var(--error); background: var(--error-bg); }
+    .exp-title { margin: 0 0 4px 0; font-weight: 700; color: var(--success); }
+    .exp-body { margin: 0; }
+
+    .result-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .score-big { font-size: 26px; font-weight: 800; margin: 2px 0 0 0; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .sticky-footer {
+      position: sticky;
+      bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="header-top">
+        <h1>Swift Revision Test — Part 3 (30 Questions)</h1>
+        <span id="progressBadge" class="badge">0 / 30 Answered</span>
+      </div>
+      <p class="subtitle">
+        Namaste Jinal! Mobile aur Desktop dono ke liye ready hai. Har question me <strong>1 sahi option</strong> chuno aur end me <strong>Submit Test</strong> dabao — turant score aur Hinglish explanation milega!
+      </p>
+    </header>
+
+    <section id="resultBanner" class="card hidden">
+      <div class="result-row">
+        <div>
+          <div class="badge" style="display:inline-block; margin-bottom:4px;">Your Score</div>
+          <p id="scoreText" class="score-big"></p>
+        </div>
+        <div class="btn-row">
+          <button id="filterAllBtn" type="button" class="primary">All (30)</button>
+          <button id="filterWrongBtn" type="button">Only Wrong (<span id="wrongCountBadge">0</span>)</button>
+          <button id="retakeBtn" type="button">Retake Test</button>
+        </div>
+      </div>
+      <p id="scoreFeedback" class="subtitle"></p>
+    </section>
+
+    <form id="quizForm">
+      <div id="questionsContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+
+      <div class="card sticky-footer" style="margin-top:16px;">
+        <span id="footerStatus" class="subtitle">Sabhi 30 questions check karke submit karo.</span>
+        <button id="submitBtn" type="submit" class="primary" style="padding:10px 20px; font-size:14px;">Submit Test</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        topic: "Constants (let)",
+        question: "Is code ko run karne par kya hoga?",
+        code: "let pinCode = 400001\npinCode = 411001\nprint(pinCode)",
+        options: { a: "411001 print hoga", b: "400001 print hoga", c: "Compiler error aayega", d: "nil print hoga" },
+        correct: "c",
+        explanation: "pinCode 'let' se bana hai (constant), isliye uski value dubara change nahi kar sakte — change karne ke liye 'var' chahiye."
+      },
+      {
+        id: 2,
+        topic: "Type Safety",
+        question: "Is code me error kyu aayega?",
+        code: "let age = 25\nlet text = \"Age: \" + age",
+        options: {
+          a: "age let se bana hai",
+          b: "String aur Int ko directly '+' nahi kar sakte",
+          c: "text ka naam galat hai",
+          d: "Koi error nahi hai"
+        },
+        correct: "b",
+        explanation: "Swift me String aur Int ko '+' se nahi jod sakte. Iske liye String Interpolation \"Age: \\(age)\" use karna chahiye."
+      },
+      {
+        id: 3,
+        topic: "Type Conversion",
+        question: "Int aur Double ko sahi tarike se jodne ka code kaunsa hai?",
+        code: "let cups = 2\nlet price = 15.5",
+        options: {
+          a: "cups * price",
+          b: "Double(cups) * price",
+          c: "String(cups) * price",
+          d: "cups + price"
+        },
+        correct: "b",
+        explanation: "Int aur Double ko multiply karne ke liye dono ka type same hona chahiye, isliye Int ko Double(cups) me convert karte hain."
+      },
+      {
+        id: 4,
+        topic: "Nil-Coalescing (??)",
+        question: "Is code ka output kya hoga?",
+        code: "let city: String? = \"Jaipur\"\nprint(city ?? \"Unknown\")",
+        options: { a: "Unknown", b: "Jaipur", c: "nil", d: "Optional(\"Jaipur\")" },
+        correct: "b",
+        explanation: "city me value \"Jaipur\" maujood hai (nil nahi hai), isliye '??' left side wali value \"Jaipur\" hi print karega."
+      },
+      {
+        id: 5,
+        topic: "if / else if Order",
+        question: "Is code ka output kya hoga?",
+        code: "let marks = 85\nif marks >= 80 {\n    print(\"A\")\n} else if marks >= 60 {\n    print(\"B\")\n}",
+        options: { a: "A aur B dono", b: "Sirf A", c: "Sirf B", d: "Kuch nahi" },
+        correct: "b",
+        explanation: "if / else if me jo pehli condition true hoti hai sirf wahi chalti hai, uske baad neeche ki conditions check nahi hotin."
+      },
+      {
+        id: 6,
+        topic: "Logical OR (||)",
+        question: "Is code ka output kya hoga?",
+        code: "let hasCash = false\nlet hasUpi = true\nprint(hasCash || hasUpi)",
+        options: { a: "false", b: "true", c: "nil", d: "Error" },
+        correct: "b",
+        explanation: "'||' (OR) operator me dono me se koi bhi ek true ho, toh final result 'true' aata hai."
+      },
+      {
+        id: 7,
+        topic: "Logical NOT (!)",
+        question: "Agar isDoorLocked = true ho, toh !isDoorLocked kya hoga?",
+        code: null,
+        options: { a: "true", b: "false", c: "nil", d: "Error" },
+        correct: "b",
+        explanation: "'!' (NOT) operator true ko false aur false ko true kar deta hai."
+      },
+      {
+        id: 8,
+        topic: "For Loop Iterations",
+        question: "Yeh loop kitni baar chalega?",
+        code: "for step in 1...4 {\n    print(step)\n}",
+        options: { a: "3 baar", b: "4 baar", c: "5 baar", d: "1 baar" },
+        correct: "b",
+        explanation: "1...4 me 1, 2, 3, 4 aate hain — yaani total 4 baar loop chalega."
+      },
+      {
+        id: 9,
+        topic: "While Loop",
+        question: "Is while loop se kya print hoga?",
+        code: "var count = 10\nwhile count < 5 {\n    print(count)\n    count += 1\n}",
+        options: { a: "10", b: "10, 11, 12...", c: "Kuch bhi print nahi hoga", d: "5" },
+        correct: "c",
+        explanation: "Shuru me hi condition '10 < 5' false hai, isliye while loop ek baar bhi andar nahi jayega."
+      },
+      {
+        id: 10,
+        topic: "Set .contains()",
+        question: "Is code ka output kya hoga?",
+        code: "let guests: Set<String> = [\"Riya\", \"Aarav\"]\nprint(guests.contains(\"riya\"))",
+        options: { a: "true", b: "false", c: "nil", d: "Error" },
+        correct: "b",
+        explanation: "Swift case-sensitive hota hai! \"Riya\" (capital R) aur \"riya\" (small r) alag maane jaate hain, isliye false aayega."
+      },
+      {
+        id: 11,
+        topic: "Dictionary Update",
+        question: "Dictionary me kisi existing key ki value kaise update karte hain?",
+        code: "var menu = [\"Tea\": 20]",
+        options: {
+          a: "menu.update(\"Tea\", 25)",
+          b: "menu[\"Tea\"] = 25",
+          c: "menu.Tea = 25",
+          d: "menu.add(\"Tea\": 25)"
+        },
+        correct: "b",
+        explanation: "Dictionary me key ko square brackets me likh kar '=' se nayi value assign karte hain: menu[\"Tea\"] = 25."
+      },
+      {
+        id: 12,
+        topic: "Array Last Index",
+        question: "Agar fruits = [\"Apple\", \"Banana\", \"Mango\"] ho, toh \"Mango\" ka index kya hai?",
+        code: null,
+        options: { a: "3", b: "2", c: "1", d: "0" },
+        correct: "b",
+        explanation: "Array index 0 se start hota hai: Apple (0), Banana (1), Mango (2). Last index hamesha count - 1 hota hai."
+      },
+      {
+        id: 13,
+        topic: "String .isEmpty",
+        question: "let name = \"\" par name.isEmpty kya dega?",
+        code: null,
+        options: { a: "false", b: "true", c: "0", d: "nil" },
+        correct: "b",
+        explanation: "Khali string \"\" me 0 characters hote hain, isliye .isEmpty 'true' return karta hai."
+      },
+      {
+        id: 14,
+        topic: "Function Call Labels",
+        question: "Is function ko call karne ka sahi tarika kaunsa hai?",
+        code: "func foodBill(milkPrice: Int, oilPrice: Int) -> Int {\n    return milkPrice + oilPrice\n}",
+        options: {
+          a: "foodBill(50, 200)",
+          b: "foodBill(milkPrice: 50, oilPrice: 200)",
+          c: "foodBill(\"milkPrice\": 50, \"oilPrice\": 200)",
+          d: "foodBill(oilPrice: 200, milkPrice: 50)"
+        },
+        correct: "b",
+        explanation: "Swift me function call karte waqt parameter labels bina quotes ke aur usi order me (milkPrice:, oilPrice:) dene padte hain."
+      },
+      {
+        id: 15,
+        topic: "struct with let vs var",
+        question: "Agar struct me 'mutating func addMoney()' ho, toh kya 'let wallet = Wallet()' par wallet.addMoney() chalega?",
+        code: null,
+        options: {
+          a: "Haan, chal jayega",
+          b: "Nahi, error aayega — mutating func ke liye 'var wallet' banana zaroori hai",
+          c: "Sirf Int ke saath chalega",
+          d: "nil return karega"
+        },
+        correct: "b",
+        explanation: "'let' se bana struct constant hota hai, uski properties change nahi ho saktin — isliye mutating func sirf 'var' object par chalta hai."
+      },
+      {
+        id: 16,
+        topic: "class with let",
+        question: "Agar 'let task = SharedTask(title: \"A\")' ek class ka object ho, toh kya 'task.title = \"B\"' chalega?",
+        code: null,
+        options: {
+          a: "Nahi, let par change nahi hota",
+          b: "Haan, agar title 'var' ho toh class me change ho jata hai",
+          c: "Sirf struct me hota hai",
+          d: "Compiler crash hoga"
+        },
+        correct: "b",
+        explanation: "class ek Reference Type hai! 'let' sirf reference ko fix rakhta hai, lekin uske andar ki 'var' properties change ho sakti hain."
+      },
+      {
+        id: 17,
+        topic: "class Initializer",
+        question: "class me agar properties ko default value na di ho, toh kya likhna zaroori hota hai?",
+        code: null,
+        options: { a: "mutating", b: "init(...)", c: "defer", d: "rawValue" },
+        correct: "b",
+        explanation: "struct ko free memberwise init milta hai, lekin class me humein khud 'init(...)' likh kar properties set karni padti hain."
+      },
+      {
+        id: 18,
+        topic: "switch Exhaustiveness",
+        question: "enum ke 3 cases (.red, .yellow, .green) hon, aur switch me sirf 2 cases likhein aur default na lagayein toh kya hoga?",
+        code: null,
+        options: {
+          a: "Chupchaap run ho jayega",
+          b: "Compiler error: switch must be exhaustive",
+          c: "nil print hoga",
+          d: "Teesra case apne aap chalega"
+        },
+        correct: "b",
+        explanation: "Swift me switch ko sabhi possible cases handle karne padte hain (ya 'default:' lagana padta hai), warna error aata hai."
+      },
+      {
+        id: 19,
+        topic: "Enum Dot Shorthand",
+        question: "Agar var status = OrderStatus.packed ho, toh baad me 'status = .delivered' likh sakte hain?",
+        code: null,
+        options: {
+          a: "Nahi, OrderStatus.delivered likhna zaroori hai",
+          b: "Haan, kyunki Swift ko status ka type pehle se pata hai",
+          c: "Sirf String enum me",
+          d: "Error aayega"
+        },
+        correct: "b",
+        explanation: "Jab Swift ko variable ka enum type pehle se pata ho, toh aap short me dot (.delivered) likh sakti ho!"
+      },
+      {
+        id: 20,
+        topic: "Protocol Conformance",
+        question: "Agar struct OnlineBooking: BookTicket likha ho, toh OnlineBooking ko kya karna padega?",
+        code: null,
+        options: {
+          a: "BookTicket ke saare required methods/properties implement karne honge",
+          b: "Kuch nahi karna padega",
+          c: "Sirf init? likhna hoga",
+          d: "class banna padega"
+        },
+        correct: "a",
+        explanation: "Protocol ek rulebook hai — jo struct ya class use follow karta hai, use protocol ke sabhi rules (methods/properties) likhne hi padte hain."
+      },
+      {
+        id: 21,
+        topic: "Comparable Protocol",
+        question: "Struct ko '.sorted()' karne ke liye uspar kaunsa protocol lagana aur kaunsa operator likhna padta hai?",
+        code: null,
+        options: {
+          a: "Equatable aur ==",
+          b: "Comparable aur static func <",
+          c: "Hashable aur hash",
+          d: "Codable aur encode"
+        },
+        correct: "b",
+        explanation: "Comparable protocol me 'static func < (lhs: ..., rhs: ...) -> Bool' likhne se '<', '>', aur '.sorted()' sab kaam karne lagte hain."
+      },
+      {
+        id: 22,
+        topic: "Hashable Protocol",
+        question: "Apne custom struct BusSeat ko Set<BusSeat> me rakhne ke liye uspe kya lagana zaroori hai?",
+        code: null,
+        options: { a: "Comparable", b: "Hashable", c: "CaseIterable", d: "Codable" },
+        correct: "b",
+        explanation: "Set aur Dictionary keys internally hashing use karte hain, isliye custom struct par ': Hashable' lagana zaroori hai."
+      },
+      {
+        id: 23,
+        topic: "Result Type",
+        question: "Result<String, OrderError> ke andar kaunse 2 cases hote hain?",
+        code: null,
+        options: {
+          a: ".true aur .false",
+          b: ".success aur .failure",
+          c: ".ok aur .cancel",
+          d: ".yes aur .no"
+        },
+        correct: "b",
+        explanation: "Swift ke built-in Result type me hamesha 2 hi cases hote hain: .success(value) aur .failure(error)."
+      },
+      {
+        id: 24,
+        topic: "Error Handling (try?)",
+        question: "Agar throwing function ko 'try?' se call karein aur error aa jaye, toh result kya milega?",
+        code: "let data = try? withdrawMoney(currentBalance: 100, amountToWithdraw: 500)",
+        options: { a: "App crash ho jayega", b: "data ki value nil ho jayegi", c: "0 milega", d: "Compiler error" },
+        correct: "b",
+        explanation: "'try?' error aane par crash karne ki jagah result ko safely 'nil' bana deta hai (bina do-catch likhe)."
+      },
+      {
+        id: 25,
+        topic: "subscript",
+        question: "Struct me 'myCafe[\"Coffee\"]' jaisa square bracket access banane ke liye kya likhte hain?",
+        code: null,
+        options: { a: "func []", b: "subscript(itemName: String) -> Int", c: "init[]", d: "extension []" },
+        correct: "b",
+        explanation: "'subscript' keyword ki madad se hum apne struct ya class par [ ] brackets ka support add kar sakte hain."
+      },
+      {
+        id: 26,
+        topic: "@propertyWrapper",
+        question: "@propertyWrapper struct ke andar main value ko store/return karne wali property ka naam kya hona zaroori hai?",
+        code: null,
+        options: { a: "innerValue", b: "wrappedValue", c: "storedData", d: "mainValue" },
+        correct: "b",
+        explanation: "Har @propertyWrapper struct ke andar 'var wrappedValue' hona zaroori hota hai, tabhi '@' syntax kaam karta hai."
+      },
+      {
+        id: 27,
+        topic: "typealias",
+        question: "typealias Rupees = Int likhne se kya hota hai?",
+        code: null,
+        options: {
+          a: "Ek bilkul naya data type banta hai jo Int se alag hai",
+          b: "Int ko ek naya readable nickname 'Rupees' mil jata hai",
+          c: "Int delete ho jata hai",
+          d: "Sirf Double me badalta hai"
+        },
+        correct: "b",
+        explanation: "typealias sirf kisi existing type ka ek aasan nickname (alias) banata hai taaki code padhne me clean lage."
+      },
+      {
+        id: 28,
+        topic: "willSet Observer",
+        question: "willSet { ... } ke andar aane wali nayi value kis naam se milti hai?",
+        code: null,
+        options: { a: "oldValue", b: "newValue", c: "currentValue", d: "nextValue" },
+        correct: "b",
+        explanation: "willSet me automatically 'newValue' milta hai (aane wali nayi value), jabki didSet me 'oldValue' milta hai (purani value)."
+      },
+      {
+        id: 29,
+        topic: "String .isEmpty with Space",
+        question: "let input = \" \" (ek space) par input.isEmpty kya dega?",
+        code: null,
+        options: { a: "true", b: "false", c: "nil", d: "Error" },
+        correct: "b",
+        explanation: "Space \" \" bhi ek character gina jata hai! Isliye count 1 hoga aur .isEmpty 'false' dega."
+      },
+      {
+        id: 30,
+        topic: "guard let Scope",
+        question: "guard let validTicket = ticketNumber else { return } likhne ke baad validTicket kahan use kar sakte hain?",
+        code: null,
+        options: {
+          a: "Sirf else { } ke andar",
+          b: "guard let ke baad poore function me",
+          c: "Kahin nahi",
+          d: "Sirf agle file me"
+        },
+        correct: "b",
+        explanation: "guard let ki sabse badi khaasiyat yahi hai ki unwrapped variable (validTicket) guard ke baad neeche poore function me use ho sakta hai!"
+      }
+    ];
+
+    const container = document.getElementById("questionsContainer");
+    const progressBadge = document.getElementById("progressBadge");
+    const footerStatus = document.getElementById("footerStatus");
+    const quizForm = document.getElementById("quizForm");
+    const resultBanner = document.getElementById("resultBanner");
+    const scoreText = document.getElementById("scoreText");
+    const scoreFeedback = document.getElementById("scoreFeedback");
+    const wrongCountBadge = document.getElementById("wrongCountBadge");
+    const filterAllBtn = document.getElementById("filterAllBtn");
+    const filterWrongBtn = document.getElementById("filterWrongBtn");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let isSubmitted = false;
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderQuestions() {
+      container.innerHTML = "";
+      questions.forEach((q) => {
+        const card = document.createElement("div");
+        card.id = `q-card-${q.id}`;
+        card.className = "card";
+
+        const codeBlock = q.code ? `<pre>${escapeHtml(q.code)}</pre>` : "";
+        const optionsHtml = Object.entries(q.options)
+          .map(([key, text]) => `
+            <label id="opt-${q.id}-${key}" class="option-label">
+              <input type="radio" name="q${q.id}" value="${key}" />
+              <span class="option-key">${key})</span>
+              <span>${escapeHtml(text)}</span>
+            </label>
+          `)
+          .join("");
+
+        card.innerHTML = `
+          <div class="topic-row">
+            <span class="topic-label">Q${q.id}. ${escapeHtml(q.topic)}</span>
+            <span id="status-${q.id}" class="status-pill hidden"></span>
+          </div>
+          <p class="question-text">${escapeHtml(q.question)}</p>
+          ${codeBlock}
+          <div class="options-grid">${optionsHtml}</div>
+          <div id="exp-${q.id}" class="explanation hidden"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      const answered = questions.filter((q) => document.querySelector(`input[name="q${q.id}"]:checked`)).length;
+      progressBadge.textContent = `${answered} / ${questions.length} Answered`;
+      if (!isSubmitted) {
+        footerStatus.textContent =
+          answered === questions.length
+            ? "Saare 30 questions select ho gaye! Ab Submit Test dabao."
+            : `${questions.length - answered} questions baaki hain.`;
+      }
+    }
+
+    container.addEventListener("change", updateProgress);
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      isSubmitted = true;
+
+      let score = 0;
+      let wrongCount = 0;
+
+      questions.forEach((q) => {
+        const selectedInput = document.querySelector(`input[name="q${q.id}"]:checked`);
+        const userAns = selectedInput ? selectedInput.value : null;
+        const card = document.getElementById(`q-card-${q.id}`);
+        const statusEl = document.getElementById(`status-${q.id}`);
+        const expEl = document.getElementById(`exp-${q.id}`);
+
+        document.querySelectorAll(`input[name="q${q.id}"]`).forEach((inp) => {
+          inp.disabled = true;
+        });
+
+        Object.keys(q.options).forEach((key) => {
+          const optLabel = document.getElementById(`opt-${q.id}-${key}`);
+          optLabel.style.cursor = "default";
+          if (key === q.correct) {
+            optLabel.classList.add("option-correct");
+          } else if (key === userAns && userAns !== q.correct) {
+            optLabel.classList.add("option-wrong");
+          }
+        });
+
+        statusEl.classList.remove("hidden");
+        expEl.classList.remove("hidden");
+
+        if (userAns === q.correct) {
+          score++;
+          card.dataset.result = "correct";
+          statusEl.textContent = "Correct ✓";
+          statusEl.className = "status-pill status-correct";
+          expEl.className = "explanation exp-correct";
+          expEl.innerHTML = `<p class="exp-body"><strong>Bilkul Sahi (${q.correct.toUpperCase()})!</strong> ${escapeHtml(q.explanation)}</p>`;
+        } else {
+          wrongCount++;
+          card.dataset.result = "wrong";
+          statusEl.textContent = userAns ? `Wrong (${userAns.toUpperCase()}) ✗` : "Not Answered";
+          statusEl.className = "status-pill status-wrong";
+          expEl.className = "explanation exp-wrong";
+          const yourChoiceText = userAns ? `Aapne <strong>${userAns.toUpperCase()}</strong> chuna, lekin ` : "Aapne koi option nahi chuna — ";
+          expEl.innerHTML = `
+            <p class="exp-title">Sahi Answer: Option ${q.correct.toUpperCase()} (${escapeHtml(q.options[q.correct])})</p>
+            <p class="exp-body">${yourChoiceText}${escapeHtml(q.explanation)}</p>
+          `;
+        }
+      });
+
+      scoreText.textContent = `${score} / ${questions.length}`;
+      wrongCountBadge.textContent = wrongCount;
+
+      if (score >= 26) {
+        scoreFeedback.textContent = "Kamaal kar diya Jinal! Aap Swift me bilkul confident ho gayi ho!";
+      } else if (score >= 18) {
+        scoreFeedback.textContent = "Bahut badhiya Jinal! Galat answers ka explanation neeche padh lo.";
+      } else {
+        scoreFeedback.textContent = "Achhi koshish Jinal! Har galat answer ka explanation padh kar Retake Test try karo.";
+      }
+
+      resultBanner.classList.remove("hidden");
+      submitBtn.disabled = true;
+      footerStatus.textContent = `Test Submitted! Score: ${score} / ${questions.length}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    filterAllBtn.addEventListener("click", () => {
+      filterAllBtn.classList.add("primary");
+      filterWrongBtn.classList.remove("primary");
+      questions.forEach((q) => document.getElementById(`q-card-${q.id}`).classList.remove("hidden"));
+    });
+
+    filterWrongBtn.addEventListener("click", () => {
+      filterWrongBtn.classList.add("primary");
+      filterAllBtn.classList.remove("primary");
+      questions.forEach((q) => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        card.classList.toggle("hidden", card.dataset.result !== "wrong");
+      });
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      isSubmitted = false;
+      resultBanner.classList.add("hidden");
+      submitBtn.disabled = false;
+      filterAllBtn.click();
+      renderQuestions();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestions();
+    updateProgress();
+  </script>
+</body>
+</html>
