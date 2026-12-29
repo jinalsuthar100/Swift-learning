@@ -1,6 +1,48 @@
 import Foundation
 
 
+protocol Animal<Food> {
+    associatedtype Food
+    func eat(food: Food)
+}
+
+struct Cow: Animal {
+    func eat(food: String) {
+        print("Eating", food)
+    }
+}
+
+struct Dog: Animal {
+    func eat(food: String) {
+        print("Eating", food)
+    }
+}
+
+//var animal: any Animal = Cow()
+//animal = Dog()
+
+
+func getAnimal() -> some Animal<String> {
+    return Cow()
+}
+let animal = getAnimal()
+
+
+animal.eat(food: "Grass")
+
+
+
+print("---")
+
+
+
+
+
+
+
+
+
+
 func cleanKitchen(hasSoap: Bool) -> String {
     print("Entered kitchen.")
     defer {

@@ -75,6 +75,12 @@ let boolValue = false
 let strValue = String(boolValue) 
 print("strValue is===>>", strValue)
 
+////////
+var x: Int = 5
+var newX = Double(x)
+var y = "abc"
+var y1: Int = Int(y) ?? 0
+print("y1New===", y1)
 
 var stepCount = 0 {
     didSet {
